@@ -1,0 +1,19 @@
+USE VitalWatchDB;
+GO
+-- Optional data-preserving alignment for an existing database.
+-- Review existing values first; AcknowledgedBy must contain numeric nurse IDs or NULL.
+BEGIN TRANSACTION;
+ALTER TABLE dbo.Patient ALTER COLUMN FirstName NVARCHAR(50) NOT NULL;
+ALTER TABLE dbo.Patient ALTER COLUMN LastName NVARCHAR(50) NOT NULL;
+ALTER TABLE dbo.Patient ALTER COLUMN Status NVARCHAR(20) NOT NULL;
+ALTER TABLE dbo.Ward ALTER COLUMN WardName NVARCHAR(100) NOT NULL;
+ALTER TABLE dbo.Device ALTER COLUMN DeviceType NVARCHAR(30) NOT NULL;
+ALTER TABLE dbo.Device ALTER COLUMN Status NVARCHAR(20) NOT NULL;
+ALTER TABLE dbo.VitalReading ALTER COLUMN VitalType NVARCHAR(20) NOT NULL;
+ALTER TABLE dbo.VitalReading ALTER COLUMN ReadingValue DECIMAL(6,2) NOT NULL;
+ALTER TABLE dbo.Alert ALTER COLUMN Severity NVARCHAR(20) NOT NULL;
+ALTER TABLE dbo.Alert ALTER COLUMN Status NVARCHAR(20) NOT NULL;
+ALTER TABLE dbo.Alert ALTER COLUMN AcknowledgedBy INT NULL;
+ALTER TABLE dbo.CareTeamAssignment ALTER COLUMN AssignedFrom DATE NOT NULL;
+COMMIT TRANSACTION;
+GO
